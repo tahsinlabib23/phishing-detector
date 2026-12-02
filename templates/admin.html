@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0a">
   <title>Reporting dashboard · Phishing Detector</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='ui-23') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='ui-26') }}">
 </head>
 <body>
   <div class="page-shell admin-shell">
@@ -16,7 +16,6 @@
         <a class="account-link" href="{{ url_for('index') }}">[ scan email ]</a>
         <a class="account-link" href="{{ url_for('dashboard') }}">[ dashboard ]</a>
         <a class="account-link" href="{{ url_for('profile') }}">[ profile ]</a>
-        {% if user.role == 'admin' %}<a class="account-link" href="{{ url_for('admin') }}">[ dataset ]</a>{% endif %}
         <form action="{{ url_for('logout') }}" method="post"><button class="logout-button" type="submit">[ sign out ]</button></form>
       </nav>
     </header>
@@ -113,7 +112,7 @@
               <span class="category-bar-stats">{{ cat.count }} scans · {{ '%.1f'|format(cat.percent) }}%</span>
             </div>
             <div class="model-track" aria-hidden="true">
-              <span class="model-fill model-fill--{{ 'legitimate' if cat.slug == 'clean' else 'phishing' }}" data-fill-width="{{ cat.percent }}"></span>
+              <span class="model-fill model-fill--{{ cat.slug }}" data-fill-width="{{ cat.percent }}"></span>
             </div>
           </div>
           {% endfor %}

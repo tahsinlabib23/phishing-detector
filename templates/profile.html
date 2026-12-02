@@ -16,7 +16,6 @@
         <a class="account-link" href="{{ url_for('index') }}">[ scan email ]</a>
         <a class="account-link" href="{{ url_for('dashboard') }}">[ dashboard ]</a>
         <a class="account-link" href="{{ url_for('profile') }}">[ profile ]</a>
-        {% if user.role == 'admin' %}<a class="account-link" href="{{ url_for('admin') }}">[ dataset ]</a>{% endif %}
         <form action="{{ url_for('logout') }}" method="post"><button class="logout-button" type="submit">[ sign out ]</button></form>
       </nav>
     </header>

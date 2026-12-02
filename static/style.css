@@ -553,8 +553,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .category-bars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
 .category-bar-row { display: flex; flex-direction: column; gap: 7px; padding: 10px 12px; border: 1px solid #1b2e1e; background: #080b08; }
-.category-bar-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.category-bar-header { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .category-bar-stats { color: #98ad96; font: 9px var(--mono); white-space: nowrap; }
+.category-bar-row .model-track, .benchmark-metric-cell .model-track { flex: 0 0 11px; width: 100%; }
+.model-fill--credential_harvesting { background: repeating-linear-gradient(90deg, #ff5555 0 6px, transparent 6px 9px); }
+.model-fill--financial_fraud { background: repeating-linear-gradient(90deg, #ffb000 0 6px, transparent 6px 9px); }
+.model-fill--malicious_link { background: repeating-linear-gradient(90deg, #ff7b54 0 6px, transparent 6px 9px); }
+.model-fill--social_engineering { background: repeating-linear-gradient(90deg, #e67efc 0 6px, transparent 6px 9px); }
+.model-fill--clean { background: repeating-linear-gradient(90deg, var(--green) 0 6px, transparent 6px 9px); }
 
 /* Model performance comparison panel */
 .benchmark-panel { margin-bottom: 18px; padding: 15px 17px; border: 1px solid #203623; background: #0c100c; }

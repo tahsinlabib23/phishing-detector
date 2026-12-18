@@ -18,6 +18,7 @@ from flask import Flask, abort, g, jsonify, redirect, render_template, request, 
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from phishing_detector import (
+    MODEL_BENCHMARK_SPLIT,
     MODEL_BENCHMARKS,
     ModelLoadError,
     ModelNotAvailable,
@@ -735,6 +736,7 @@ def create_app(config=None):
             category_breakdown=category_breakdown,
             threat_categories=THREAT_CATEGORIES,
             model_benchmarks=MODEL_BENCHMARKS,
+            benchmark_split=MODEL_BENCHMARK_SPLIT,
             endpoint_name=endpoint_name,
             is_admin_dataset=is_admin_dataset,
         )

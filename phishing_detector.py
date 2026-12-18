@@ -178,42 +178,42 @@ THREAT_CATEGORIES: tuple[tuple[str, str], ...] = (
 )
 THREAT_CATEGORY_LABELS: dict[str, str] = dict(THREAT_CATEGORIES)
 
+# MeAJOR.ipynb cells 42, 65, and 68 record the split and word TF-IDF benchmarks.
+MODEL_BENCHMARK_SPLIT = {"train": 86_946, "validation": 10_869, "test": 10_868}
+
 MODEL_BENCHMARKS: tuple[dict[str, str | float | bool], ...] = (
     {
         "name": "Logistic Regression",
-        "config": "TF-IDF (1–2 n-grams, 200k) + 13 Security Signals · C=2.0, SAGA",
-        "role": "Primary Model",
-        "is_primary": True,
-        "accuracy": 98.8,
-        "precision": 98.0,
-        "recall": 99.0,
-        "f1_score": 99.0,
-        "macro_f1": 98.8,
-        "val_accuracy": 98.9,
+        "config": "Word TF-IDF (1–2 n-grams, 200k) · C=2.0, SAGA",
+        "role": "Baseline",
+        "accuracy": 98.78,
+        "precision": 98.22,
+        "recall": 99.02,
+        "f1_score": 98.62,
+        "macro_f1": 98.76,
+        "val_macro_f1": 98.85,
     },
     {
         "name": "Multinomial Naive Bayes",
         "config": "TF-IDF (1–2 n-grams, 200k) · alpha=0.01 (Validation-Selected)",
         "role": "Alternative 1",
-        "is_primary": False,
-        "accuracy": 97.8,
-        "precision": 99.0,
-        "recall": 96.0,
-        "f1_score": 98.0,
-        "macro_f1": 97.8,
-        "val_accuracy": 97.5,
+        "accuracy": 97.80,
+        "precision": 98.85,
+        "recall": 96.13,
+        "f1_score": 97.47,
+        "macro_f1": 97.76,
+        "val_macro_f1": 97.47,
     },
     {
         "name": "Random Forest",
         "config": "TF-IDF (1–2 n-grams, 200k) · 50 Trees, max_depth=20, Balanced",
         "role": "Alternative 2",
-        "is_primary": False,
-        "accuracy": 95.3,
-        "precision": 92.0,
-        "recall": 97.0,
-        "f1_score": 95.0,
-        "macro_f1": 95.3,
-        "val_accuracy": 95.0,
+        "accuracy": 95.30,
+        "precision": 92.38,
+        "recall": 97.25,
+        "f1_score": 94.75,
+        "macro_f1": 95.25,
+        "val_macro_f1": 94.98,
     },
 )
 
